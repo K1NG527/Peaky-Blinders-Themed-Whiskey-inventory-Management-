@@ -1,0 +1,493 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   THEME VARIABLES — Character-driven
+   ============================================ */
+:root {
+  /* Thomas Shelby defaults */
+  --accent: #c9a86c;
+  --accent-light: #d4b87c;
+  --accent-rgb: 201, 168, 108;
+  --bg: #0a0a0a;
+  --surface: rgba(26, 26, 26, 0.6);
+  --particle-color: rgba(201, 168, 108, 0.4);
+
+  /* Shared tokens */
+  --paper: #e5e5e5;
+  --smoke: #2d2d2d;
+  --charcoal: #1a1a1a;
+  --crimson: #8b0000;
+  --amber: #b87333;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(var(--accent-rgb), 0.08);
+  --glass-blur: 16px;
+}
+
+/* Luca Changretta overrides */
+[data-character="luca"] {
+  --accent: #8b0000;
+  --accent-light: #c0392b;
+  --accent-rgb: 139, 0, 0;
+  --bg: #0d0505;
+  --surface: rgba(40, 10, 10, 0.6);
+  --particle-color: rgba(200, 30, 30, 0.5);
+  --glass-border: rgba(139, 0, 0, 0.1);
+}
+
+/* ============================================
+   BASE
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--paper);
+  font-family: 'Outfit', 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.8s ease;
+}
+
+::selection {
+  background-color: rgba(var(--accent-rgb), 0.3);
+  color: var(--paper);
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb), 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-rgb), 0.4);
+}
+
+/* ============================================
+   GLASSMORPHISM SYSTEM
+   ============================================ */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  transition: border-color 0.5s ease, box-shadow 0.5s ease, transform 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(var(--accent-rgb), 0.2);
+  box-shadow: 0 8px 32px rgba(var(--accent-rgb), 0.08), inset 0 0 0 1px rgba(var(--accent-rgb), 0.05);
+}
+
+.glass-heavy {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-light {
+  background: rgba(var(--accent-rgb), 0.03);
+  border: 1px solid rgba(var(--accent-rgb), 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-accent {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  color: var(--accent);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-accent::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(var(--accent-rgb), 0.08);
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-accent:hover::before { transform: translateX(0); }
+
+.btn-accent:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 30px rgba(var(--accent-rgb), 0.15);
+}
+
+.btn-accent-filled {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  color: #0a0a0a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+}
+
+.btn-accent-filled:hover {
+  box-shadow: 0 0 40px rgba(var(--accent-rgb), 0.3);
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   CURSOR GLOW
+   ============================================ */
+.cursor-glow {
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.06) 0%, transparent 70%);
+  transition: opacity 0.3s ease;
+  will-change: left, top;
+}
+
+/* ============================================
+   ANIMATION KEYFRAMES
+   ============================================ */
+
+/* Smoke drift — ambient background */
+@keyframes smokeDrift {
+  0%, 100% { transform: translateX(0) translateY(0) scale(1); opacity: 0.4; }
+  25% { transform: translateX(30px) translateY(-20px) scale(1.1); opacity: 0.6; }
+  50% { transform: translateX(-20px) translateY(-40px) scale(1.05); opacity: 0.3; }
+  75% { transform: translateX(40px) translateY(-15px) scale(0.95); opacity: 0.5; }
+}
+
+/* Gentle float — floating elements */
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Gold/Red pulse — accent glow */
+@keyframes accentPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.1); }
+  50% { box-shadow: 0 0 40px rgba(var(--accent-rgb), 0.3); }
+}
+
+/* Heartbeat pulse */
+@keyframes heartbeatPulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  15% { transform: scale(1.15); opacity: 1; }
+  30% { transform: scale(1); opacity: 0.6; }
+  45% { transform: scale(1.1); opacity: 0.9; }
+  60% { transform: scale(1); opacity: 0.6; }
+}
+
+/* Ring pulse — splash screen */
+@keyframes ringPulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* SVG draw */
+@keyframes svgDraw {
+  0% { stroke-dashoffset: 1000; fill-opacity: 0; }
+  70% { stroke-dashoffset: 0; fill-opacity: 0; }
+  100% { stroke-dashoffset: 0; fill-opacity: 0.8; }
+}
+
+.svg-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: svgDraw 2.5s ease forwards;
+}
+
+/* Particle float upward */
+@keyframes particleFloatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-100vh) scale(0.3); opacity: 0; }
+}
+
+/* Particle pulse in place */
+@keyframes particlePulse {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.5); }
+}
+
+/* Razor slash — splash screen */
+@keyframes razorSlash {
+  0% { clip-path: inset(0 100% 0 0); opacity: 0.8; }
+  40% { clip-path: inset(0 0% 0 0); opacity: 1; }
+  60% { clip-path: inset(0 0% 0 0); opacity: 1; }
+  100% { clip-path: inset(0 0% 0 0); opacity: 0; }
+}
+
+/* Screen shake — Easter egg */
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5px, -3px); }
+  20% { transform: translate(5px, 3px); }
+  30% { transform: translate(-3px, 5px); }
+  40% { transform: translate(3px, -5px); }
+  50% { transform: translate(-5px, 3px); }
+  60% { transform: translate(5px, -3px); }
+  70% { transform: translate(-3px, -5px); }
+  80% { transform: translate(3px, 5px); }
+  90% { transform: translate(-5px, -3px); }
+}
+
+.screen-shake {
+  animation: screenShake 0.5s ease-in-out;
+}
+
+/* Shimmer text */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    var(--accent-light) 40%,
+    #fff 50%,
+    var(--accent-light) 60%,
+    var(--accent) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Vinyl spin — audio player */
+@keyframes vinylSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Ember float — Luca's particles */
+@keyframes emberFloat {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  15% { opacity: 0.8; }
+  50% { transform: translateY(-40vh) translateX(20px) scale(0.7); opacity: 0.5; }
+  100% { transform: translateY(-100vh) translateX(-10px) scale(0.2); opacity: 0; }
+}
+
+/* Card 3D flip */
+@keyframes cardFlip3d {
+  0% { transform: perspective(800px) rotateY(0deg); }
+  100% { transform: perspective(800px) rotateY(180deg); }
+}
+
+/* Grain overlay */
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
+}
+
+/* ============================================
+   CINEMATIC OVERLAYS
+   ============================================ */
+.grain-overlay {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 99;
+  animation: grainShift 8s steps(10) infinite;
+  opacity: 0.4;
+}
+
+.vignette-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 98;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.scratch-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 97;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 99.5%,
+    rgba(var(--accent-rgb), 0.015) 99.5%,
+    rgba(var(--accent-rgb), 0.015) 100%
+  );
+}
+
+/* ============================================
+   AMBIENT PARTICLES
+   ============================================ */
+.gold-particle, .ember-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.gold-particle {
+  background: var(--particle-color);
+  animation: particleFloatUp linear infinite;
+}
+
+.ember-particle {
+  background: var(--particle-color);
+  animation: emberFloat ease-in-out infinite;
+}
+
+/* Smoke wisps */
+.smoke-wisp {
+  position: absolute;
+  width: 600px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(var(--accent-rgb), 0.03) 0%, transparent 70%);
+  filter: blur(50px);
+  animation: smokeDrift 20s ease-in-out infinite;
+}
+
+.smoke-wisp:nth-child(1) { left: -10%; top: 20%; animation-delay: 0s; }
+.smoke-wisp:nth-child(2) { left: 40%; top: 50%; animation-delay: -7s; animation-duration: 25s; }
+.smoke-wisp:nth-child(3) { left: 70%; top: 15%; animation-delay: -14s; animation-duration: 22s; }
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.text-accent { color: var(--accent); }
+.border-accent { border-color: var(--accent); }
+.bg-accent { background-color: var(--accent); }
+.shadow-accent { box-shadow: 0 0 30px rgba(var(--accent-rgb), 0.2); }
+
+/* Status badges */
+.status-in-stock {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+}
+.status-low {
+  color: var(--amber);
+  background: rgba(184, 115, 51, 0.1);
+  border: 1px solid rgba(184, 115, 51, 0.2);
+}
+.status-out {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Input styling */
+input, textarea, select {
+  background: rgba(var(--accent-rgb), 0.03);
+  border: 1px solid rgba(var(--accent-rgb), 0.1);
+  color: var(--paper);
+  font-family: 'Outfit', sans-serif;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: rgba(var(--accent-rgb), 0.4);
+  box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.1);
+}
+
+/* ============================================
+   HIDDEN EASTER EGG STYLES
+   ============================================ */
+.easter-egg-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  animation: fadeInOut 2s ease forwards;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .cursor-glow { display: none; }
+}
+
+/* Spark flash for cigar click */
+@keyframes sparkFlash {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* Keep pointer cursor hidden for custom cursor */
+button, a, [role="button"], input, select, textarea, label, body, html {
+  cursor: none !important;
+}
+
+/* Print */
+@media print {
+  .grain-overlay, .vignette-overlay, .scratch-overlay,
+  .cursor-glow, .ambient-smoke, .gold-particles { display: none !important; }
+}
